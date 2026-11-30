@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lakshmipriya SR | Software Developer</title>
+<meta name="description" content="Portfolio of Lakshmipriya SR, a software developer building full stack web apps with Python, FastAPI, Flask, PostgreSQL and Generative AI.">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1117'/%3E%3Ctext x='32' y='42' font-size='26' font-family='monospace' font-weight='700' text-anchor='middle' fill='%23ff9a3c'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Template 4, Terminal: the page is an IDE window. A file explorer on the left scrolls the editor on the right. */
+:root {
+  --bg: #0d1117; --panel: #161b22; --panel-2: #1c232d; --line: #2a323d;
+  --text: #c9d1d9; --dim: #7d8794;
+  /* ==========================================================
+     CHANGE COLORS HERE
+     --accent      main color: name, buttons, prompts, highlights
+     --accent-text text color on top of accent buttons
+     Want a different look? Copy one of these palettes over the
+     two lines below (or type any hex color you like):
+       Blue   --accent: #4f9dff;  --accent-text: #061427;
+       Orange --accent: #ff9a3c;  --accent-text: #2a1500;
+       Teal   --accent: #2dd4bf;  --accent-text: #04211d;
+       Pink   --accent: #ff7eb6;  --accent-text: #2a0716;
+       Gold   --accent: #f2c14e;  --accent-text: #2a2000;
+     Page background: --bg (darkest) and --panel (cards).
+     ========================================================== */
+  --accent: #ff9a3c; --accent-text: #2a1500;
+  --blue: #58a6ff; --amber: #e3b341; --pink: #ff7b9c; --violet: #b392f0;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { background: var(--bg); color: var(--text); font: 400 .95rem/1.7 var(--mono); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.g { color: var(--accent); } .b { color: var(--blue); } .a { color: var(--amber); } .p { color: var(--pink); } .v { color: var(--violet); } .d { color: var(--dim); }
+
+.titlebar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: rgba(22,27,34,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.dots { display: flex; gap: 7px; } .dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.dots i:nth-child(1) { background: #ff5f56; } .dots i:nth-child(2) { background: #ffbd2e; } .dots i:nth-child(3) { background: #27c93f; }
+.titlebar .name { flex: 1; text-align: center; font-size: .8rem; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--accent); color: var(--accent); border-radius: 6px; font: 600 .8rem var(--mono); background: transparent; cursor: pointer; transition: background .2s, color .2s; }
+.btn:hover { background: var(--accent); color: var(--accent-text); }
+.btn.solid { background: var(--accent); color: var(--accent-text); }
+.btn.solid:hover { background: transparent; color: var(--accent); }
+.btn.ghost { border-color: var(--line); color: var(--text); }
+.btn.ghost:hover { border-color: var(--blue); color: var(--blue); background: transparent; }
+
+.ide { display: grid; grid-template-columns: 250px 1fr; max-width: 1280px; margin: 0 auto; min-height: calc(100vh - 53px); }
+.explorer { position: sticky; top: 53px; align-self: start; height: calc(100vh - 53px); overflow-y: auto; padding: 18px 10px; border-right: 1px solid var(--line); background: rgba(22,27,34,.6); font-size: .82rem; }
+.explorer h2 { font: 700 .7rem var(--mono); letter-spacing: .14em; color: var(--dim); padding: 0 10px 10px; }
+.explorer a { display: flex; align-items: center; gap: 9px; padding: 6px 10px; border-radius: 6px; color: var(--dim); transition: background .15s, color .15s; }
+.explorer a:hover { background: var(--panel-2); color: var(--text); }
+.explorer a.on { background: var(--panel-2); color: var(--text); box-shadow: inset 2px 0 var(--accent); }
+.explorer .folder { padding-left: 10px; color: var(--text); margin-top: 6px; }
+.explorer .sub a { padding-left: 32px; }
+.fi { font-weight: 700; font-size: .7rem; width: 1.6em; }
+
+.editor { padding: clamp(18px, 3vw, 40px); min-width: 0; }
+.file { margin-bottom: 36px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+.tab { display: flex; align-items: center; gap: 10px; padding: 9px 16px; background: #11161d; border-bottom: 1px solid var(--line); font-size: .8rem; color: var(--dim); }
+.tab b { color: var(--text); font-weight: 500; }
+.tab .x { margin-left: auto; opacity: .5; }
+.body { padding: clamp(16px, 2.4vw, 28px); }
+
+/* hero */
+.hero { display: block; }
+.term .line { min-height: 1.7em; }
+.prompt { color: var(--accent); }
+.out { color: var(--text); padding-left: 2ch; }
+h1 { font: 800 clamp(1.9rem, 4.4vw, 3.2rem)/1.1 var(--mono); letter-spacing: -.03em; color: #fff; margin: 6px 0; }
+h1 span { color: var(--accent); }
+.role { font-size: 1.05rem; color: var(--amber); }
+.caret { display: inline-block; width: .6em; height: 1.1em; background: var(--accent); vertical-align: -.18em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+.md p { font-family: var(--sans); font-size: 1rem; color: #b8c2cc; max-width: 70ch; margin-bottom: 12px; }
+.md h3 { color: var(--blue); font-weight: 700; margin: 14px 0 8px; }
+.md h3::before { content: "## "; color: var(--dim); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+.stats li { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--panel-2); }
+.stats b { display: block; font-size: 1.5rem; color: var(--accent); }
+.stats span { font-size: .75rem; color: var(--dim); }
+
+/* json */
+.code { counter-reset: ln; overflow-x: auto; }
+.code .l { display: block; white-space: pre; counter-increment: ln; padding-left: 4ch; position: relative; }
+.code .l::before { content: counter(ln); position: absolute; left: 0; width: 2.6ch; text-align: right; color: #475160; }
+.code .l:hover { background: rgba(255,255,255,.03); }
+.k { color: var(--blue); } .s { color: #a5d6ff; } .n { color: var(--amber); }
+
+/* projects */
+.proj h3 { font-size: 1.2rem; color: #fff; margin-bottom: 4px; }
+.proj h3::before { content: "# "; color: var(--accent); }
+.proj .lead { font-family: var(--sans); color: #b8c2cc; margin-bottom: 12px; }
+.shot { margin: 0 0 16px; max-width: 560px; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel-2); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.proj ul.pts { display: grid; gap: 6px; margin-bottom: 14px; font-family: var(--sans); }
+.proj ul.pts li { padding-left: 2ch; position: relative; } .proj ul.pts li::before { content: "-"; position: absolute; left: 0; color: var(--accent); }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.badges li { font-size: .72rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--amber); background: rgba(227,179,65,.07); }
+.proj + .proj { margin-top: 26px; padding-top: 24px; border-top: 1px dashed var(--line); }
+.link { color: var(--blue); border-bottom: 1px dashed var(--blue); } .link:hover { color: var(--accent); border-color: var(--accent); }
+
+.row { display: grid; grid-template-columns: 130px 1fr; gap: 6px 18px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-family: var(--sans); }
+.row:last-child { border-bottom: 0; } .row .when { font: 400 .8rem var(--mono); color: var(--dim); } .row h4 { color: #fff; font: 600 1rem var(--sans); }
+.sh .l { padding-left: 0; } .sh .l::before { display: none; }
+.sh a:hover { color: var(--accent); }
+.toast { min-height: 1.5em; margin-top: 10px; color: var(--amber); font-size: .8rem; }
+footer { text-align: center; color: var(--dim); font-size: .75rem; padding: 6px 0 40px; }
+
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .ide { grid-template-columns: 1fr; }
+  .explorer { position: sticky; top: 53px; z-index: 30; height: auto; display: flex; gap: 4px; overflow-x: auto; padding: 8px; border-right: 0; border-bottom: 1px solid var(--line); background: rgba(13,17,23,.95); }
+  .explorer h2, .explorer .folder { display: none; }
+  .explorer .sub { display: contents; }
+  .explorer a, .explorer .sub a { padding: 6px 12px; white-space: nowrap; flex: none; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .titlebar .name { display: none; } .titlebar .btn { margin-left: auto; }
+}
+@media (max-width: 560px) { .row { grid-template-columns: 1fr; } body { font-size: .88rem; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<header class="titlebar">
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="name">lakshmipriya@portfolio: ~/portfolio</div>
+  <a class="btn solid" href="resume.pdf" download="Lakshmipriya_SR_Resume.pdf">↓ resume.pdf</a>
+</header>
+
+<div class="ide">
+  <nav class="explorer" aria-label="File explorer">
+    <h2>EXPLORER</h2>
+    <a href="#home" class="on"><span class="fi g">&gt;_</span>home.sh</a>
+    <a href="#about"><span class="fi b">MD</span>about.md</a>
+    <a href="#skills"><span class="fi a">{}</span>skills.json</a>
+    <div class="folder d">v projects/</div>
+    <div class="sub">
+      <a href="#workforce"><span class="fi b">MD</span>workforce.md</a>
+      <a href="#nutrimind"><span class="fi b">MD</span>nutrimind.md</a>
+      <a href="#campusconnect"><span class="fi b">MD</span>campusconnect.md</a>
+    </div>
+    <a href="#education"><span class="fi b">MD</span>education.md</a>
+    <a href="#contact"><span class="fi g">$</span>contact.sh</a>
+  </nav>
+
+  <main class="editor">
+    <section class="file" id="home">
+      <div class="tab"><span class="g">&gt;_</span><b>home.sh</b></div>
+      <div class="body hero">
+        <div class="term" id="term">
+          <div class="line"><span class="prompt">$</span> whoami</div>
+          <div class="out"><h1>Lakshmipriya <span>SR</span></h1></div>
+          <div class="line"><span class="prompt">$</span> cat role.txt</div>
+          <div class="out role">Software Developer</div>
+          <div class="line"><span class="prompt">$</span> cat status.txt</div>
+          <div class="out"><span class="g">●</span> looking for my first software developer role · Madurai, Tamil Nadu</div>
+          <div class="line"><span class="prompt">$</span> <span class="caret" aria-hidden="true"></span></div>
+          <div class="cta">
+            <a class="btn solid" href="#workforce">./view-projects</a>
+            <a class="btn ghost" href="#contact">./contact-me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="file reveal" id="about">
+      <div class="tab"><span class="b">MD</span><b>about.md</b></div>
+      <div class="body md">
+        <h3>About</h3>
+        <p>I'm an Information Technology student from Madurai (B.Tech, class of 2026). I like working on the parts of an app that users never see: the database, the API and the logic behind it, and then building a dashboard so the data is easy to read.</p>
+        <p>So far I've built a workforce tool that matches employees to projects, a meal planner that uses an LLM to explain its suggestions, and a Flutter app that puts a student's campus life in one place. I'm now looking for my first software developer role, ideally on a team where I can learn from other developers and ship real features.</p>
+        <ul class="stats">
+          <li><b>8.08</b><span>CGPA / 10</span></li>
+          <li><b>2026</b><span>B.Tech graduate</span></li>
+          <li><b>3</b><span>projects built</span></li>
+          <li><b>GenAI</b><span>Udemy certified</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="file reveal" id="skills">
+      <div class="tab"><span class="a">{}</span><b>skills.json</b></div>
+      <div class="body code" aria-label="Skills">
+<span class="l">{</span>
+<span class="l">  <span class="k">"frontend"</span>: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"JavaScript"</span>, <span class="s">"Chart.js"</span>],</span>
+<span class="l">  <span class="k">"mobile"</span>: [<span class="s">"Flutter"</span>, <span class="s">"Dart"</span>],</span>
+<span class="l">  <span class="k">"backend"</span>: [<span class="s">"Python"</span>, <span class="s">"FastAPI"</span>, <span class="s">"Flask"</span>],</span>
+<span class="l">  <span class="k">"database"</span>: [<span class="s">"PostgreSQL"</span>, <span class="s">"SQL"</span>, <span class="s">"SQLAlchemy ORM"</span>, <span class="s">"Cloud Firestore"</span>],</span>
+<span class="l">  <span class="k">"auth"</span>: [<span class="s">"Firebase Authentication"</span>],</span>
+<span class="l">  <span class="k">"apis"</span>: [<span class="s">"REST design"</span>, <span class="s">"Integration"</span>, <span class="s">"JSON"</span>, <span class="s">"Postman"</span>],</span>
+<span class="l">  <span class="k">"ai_ml"</span>: [<span class="s">"Generative AI"</span>, <span class="s">"Agentic AI"</span>, <span class="s">"RAG"</span>, <span class="s">"LLM API integration"</span>,</span>
+<span class="l">            <span class="s">"ML models"</span>, <span class="s">"AI-powered features"</span>],</span>
+<span class="l">  <span class="k">"tools"</span>: [<span class="s">"Git/GitHub"</span>, <span class="s">"VS Code"</span>, <span class="s">"Postman"</span>, <span class="s">"Apache"</span>,</span>
+<span class="l">            <span class="s">"VirtualBox"</span>, <span class="s">"Linux"</span>, <span class="s">"Windows"</span>]</span>
+<span class="l">}</span>
+      </div>
+    </section>
+
+    <section class="file reveal" id="projects">
+      <div class="tab"><span class="b">MD</span><b>projects/</b></div>
+      <div class="body">
+        <article class="proj md" id="workforce">
+          <figure class="shot"><img src="workforce.jpg" alt="WorkForce Competency Management System screenshot" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace('.jpg','.png')}else{this.parentNode.remove()}"></figure>
+          <h3>WorkForce Competency Management System</h3>
+          <p class="lead">Helps managers see skills across a workforce, assign people to projects and plan training.</p>
+          <ul class="pts">
+            <li>REST API backend in FastAPI with a PostgreSQL schema mapped through the SQLAlchemy ORM.</li>
+            <li>Secure authentication, Excel upload processing, duplicate record detection and employee management modules.</li>
+            <li>Automated project assignment and skill-based course recommendations.</li>
+            <li>Interactive Chart.js dashboards for real-time workforce insights.</li>
+            <li>ML-based employee performance classification to support staffing and training decisions.</li>
+            <li>Endpoints tested and debugged with Postman.</li>
+          </ul>
+          <ul class="badges"><li>FastAPI</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Chart.js</li></ul>
+          <a class="link" href="https://github.com/Lakshmipriyaa1912/Competency-Management-System" target="_blank" rel="noopener">→ view source on GitHub</a>
+        </article>
+        <article class="proj md" id="nutrimind">
+          <figure class="shot"><img src="nutrimind.jpg" alt="NutriMind meal recommender screenshot" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace('.jpg','.png')}else{this.parentNode.remove()}"></figure>
+          <h3>NutriMind, Personalized Meal Recommender</h3>
+          <p class="lead">An AI-powered diet planner for conditions such as diabetes and hypertension.</p>
+          <ul class="pts">
+            <li>LLM behind a Flask REST API generates meal explanations and alternative food suggestions.</li>
+            <li>ML models turn a user's health conditions into diet recommendations.</li>
+            <li>User feedback stored in PostgreSQL improves personalization over time.</li>
+            <li>Organized into API, data and recommendation modules; endpoints tested with Postman.</li>
+          </ul>
+          <ul class="badges"><li>Flask</li><li>PostgreSQL</li><li>Generative AI</li><li>LLM</li><li>Machine learning</li></ul>
+        </article>
+        <article class="proj md" id="campusconnect">
+          <figure class="shot"><img src="campusconnect.jpg" alt="CampusConnect app screenshot" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace('.jpg','.png')}else{this.parentNode.remove()}"></figure>
+          <h3>CampusConnect, Student Campus Management Platform</h3>
+          <p class="lead">A Flutter app that brings announcements, events, timetables, assignments, study materials and placement opportunities into one place for students.</p>
+          <ul class="pts">
+            <li>Built a Flutter app that combines campus announcements, events, timetables, assignments, study materials and placement opportunities in a single application.</li>
+            <li>Implemented Firebase Authentication and Cloud Firestore for secure user access and real-time management of student and campus data.</li>
+            <li>Built CRUD operations, search and filter functionality, and state management for the assignments, notes, events and placement modules.</li>
+            <li>Added notifications and deadline tracking, and designed a responsive UI with reusable Flutter widgets and Material UI.</li>
+          </ul>
+          <ul class="badges"><li>Flutter</li><li>Dart</li><li>Firebase Authentication</li><li>Cloud Firestore</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="file reveal" id="education">
+      <div class="tab"><span class="b">MD</span><b>education.md</b></div>
+      <div class="body">
+        <div class="row"><span class="when">2023 – 2026</span><div><h4>B.Tech, Information Technology</h4><span class="d">KLN College of Engineering, Tamil Nadu · CGPA 8.08 / 10</span></div></div>
+        <div class="row"><span class="when">Nov 2026</span><div><h4>Complete Generative AI Course: Foundations, Agentic AI &amp; RAG</h4><span class="d">Udemy · Kaushik Annambhotla · 6 total hours</span><br><a class="link" href="https://ude.my/UC-5f7c05f3-ef37-48cf-beda-d97181b2b22f" target="_blank" rel="noopener">→ verify certificate</a></div></div>
+        <div class="row"><span class="when">Activities</span><div><span>Presented at inter-collegiate Idea Presentation and Paper Presentation competitions, earning recognition from faculty judges.</span><br><br><span>Volunteered at college technical fests and workshops, contributing to event coordination and participant support.</span></div></div>
+      </div>
+    </section>
+
+    <section class="file reveal" id="contact">
+      <div class="tab"><span class="g">$</span><b>contact.sh</b></div>
+      <div class="body code sh">
+<span class="l"><span class="d"># email is the quickest way to reach me</span></span>
+<span class="l"><span class="prompt">$</span> mail <a class="b" href="mailto:lpriyasr19@gmail.com">lpriyasr19@gmail.com</a></span>
+<span class="l"><span class="prompt">$</span> call <a class="b" href="tel:+918531053052">+91 85310 53052</a></span>
+<span class="l"><span class="prompt">$</span> open <a class="b" href="https://github.com/Lakshmipriyaa1912" target="_blank" rel="noopener">github.com/Lakshmipriyaa1912</a></span>
+<span class="l"><span class="prompt">$</span> echo <span class="s">"Madurai, Tamil Nadu"</span></span>
+      </div>
+      <div class="body" style="padding-top:0">
+        <div class="cta"><button class="btn solid" id="copy" type="button">./copy-email</button><a class="btn ghost" href="resume.pdf" download="Lakshmipriya_SR_Resume.pdf">./download-resume</a></div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+    <footer>© <span id="y">2026</span> Lakshmipriya SR</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("y").textContent = new Date().getFullYear();
+
+  // typed terminal lines
+  var term = document.getElementById("term");
+  if (!reduce) {
+    var items = [].slice.call(term.querySelectorAll(".line, .out"));
+    var plan = items.map(function (el) { var h = el.innerHTML; return { el: el, html: h }; });
+    plan.forEach(function (p) { p.el.style.visibility = "hidden"; });
+    var i = 0;
+    (function next() {
+      if (i >= plan.length) return;
+      var p = plan[i++]; p.el.style.visibility = "visible";
+      if (p.el.classList.contains("line") && p.html.indexOf("caret") === -1) {
+        var tmp = document.createElement("div"); tmp.innerHTML = p.html;
+        var cmd = tmp.lastChild.textContent, base = '<span class="prompt">$</span> ', n = 0;
+        (function type() { p.el.innerHTML = base + cmd.slice(0, n++); if (n <= cmd.length) setTimeout(type, 45); else setTimeout(next, 220); })();
+      } else { setTimeout(next, 260); }
+    })();
+  }
+
+  // reveal on scroll
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .1 });
+  [].slice.call(document.querySelectorAll(".reveal")).forEach(function (el) { io.observe(el); });
+
+  // active file in explorer
+  var links = [].slice.call(document.querySelectorAll(".explorer a"));
+  var ids = links.map(function (a) { return a.getAttribute("href").slice(1); });
+  var so = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (l) { l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id); }); });
+  }, { rootMargin: "-35% 0px -60% 0px" });
+  ids.forEach(function (id) { var el = document.getElementById(id); if (el) so.observe(el); });
+
+  // copy email
+  document.getElementById("copy").addEventListener("click", function () {
+    var t = document.getElementById("toast"), e = "lpriyasr19@gmail.com";
+    (navigator.clipboard ? navigator.clipboard.writeText(e) : Promise.reject()).then(function () { t.textContent = "// copied " + e; }, function () { t.textContent = "// email: " + e; });
+    setTimeout(function () { t.textContent = ""; }, 3500);
+  });
+})();
+</script>
+</body>
+</html>
